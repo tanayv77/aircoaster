@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.AirCoasterNativeAR" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+        <item name="colorSurface">@color/colorSurface</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.AirCoasterNativeAR.ActionButton</item>
+        <item name="materialButtonStyle">@style/Widget.AirCoasterNativeAR.ActionButton</item>
+    </style>
+
+    <style name="HudChipText">
+        <item name="android:textColor">@color/colorOnSurface</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingHorizontal">10dp</item>
+        <item name="android:paddingVertical">6dp</item>
+    </style>
+
+    <style name="HudPanelText">
+        <item name="android:textColor">@color/colorOnSurface</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:paddingVertical">10dp</item>
+    </style>
+
+    <style name="Widget.AirCoasterNativeAR.ToolButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="strokeColor">@color/colorPrimary</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="Widget.AirCoasterNativeAR.PrimitiveButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/colorPrimary</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="Widget.AirCoasterNativeAR.ActionButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/colorOnSurfaceMuted</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+
+</resources>

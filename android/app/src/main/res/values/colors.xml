@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorSurface">#10141E</color>
+    <color name="colorSurfaceGlass">#CC152235</color>
+    <color name="colorPrimary">#6DD6FF</color>
+    <color name="colorOnPrimary">#031521</color>
+    <color name="colorSecondary">#9AE7C3</color>
+    <color name="colorOnSurface">#F2F7FF</color>
+    <color name="colorOnSurfaceMuted">#B5C0D6</color>
+    <color name="colorDanger">#FF7A7A</color>
+    <color name="colorSelected">#6DD6FF</color>
+</resources>

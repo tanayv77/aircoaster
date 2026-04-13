@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AirCoaster Native AR</string>
+    <string name="hud_object_box">Object: Box</string>
+    <string name="hud_tool_place">Tool: Place</string>
+    <string name="hud_tracking_searching">Hand: Searching</string>
+    <string name="hud_selection_none">Selected: none</string>
+    <string name="hud_instruction_searching">Point your hand at a plane and pinch to place.</string>
+    <string name="tool_place">Place</string>
+    <string name="tool_move">Move</string>
+    <string name="tool_resize">Resize</string>
+    <string name="primitive_sphere">Sphere</string>
+    <string name="primitive_box">Box</string>
+    <string name="primitive_cylinder">Cylinder</string>
+    <string name="primitive_anchor">Anchor</string>
+    <string name="action_delete_selected">Delete</string>
+    <string name="action_clear_all">Clear</string>
+    <string name="action_reset_session">Reset</string>
+</resources>

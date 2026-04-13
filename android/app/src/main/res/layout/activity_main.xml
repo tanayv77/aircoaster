@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <android.opengl.GLSurfaceView
+        android:id="@+id/glSurfaceView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/topHud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_hud_panel"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="10dp">
+
+            <TextView
+                android:id="@+id/statusObjectType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/HudChipText"
+                android:text="Object: Box" />
+
+            <TextView
+                android:id="@+id/statusTool"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/HudChipText"
+                android:text="Tool: Place" />
+
+            <TextView
+                android:id="@+id/statusTracking"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/HudChipText"
+                android:text="Tracking: Searching" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/statusRuntime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_hud_panel"
+            style="@style/HudPanelText"
+            android:text="Runtime: waiting for permissions" />
+
+        <TextView
+            android:id="@+id/statusSelection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_hud_panel"
+            style="@style/HudPanelText"
+            android:text="Selected: none" />
+
+        <TextView
+            android:id="@+id/statusInstruction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_hud_panel"
+            style="@style/HudPanelText"
+            android:text="Point your hand at a plane and pinch to place." />
+
+        <TextView
+            android:id="@+id/statusDiagnostics"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_hud_panel"
+            style="@style/HudPanelText"
+            android:text="Diagnostics loading..." />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/bottomHud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toolToggleGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/toolPlaceButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                style="@style/Widget.AirCoasterNativeAR.ToolButton"
+                android:text="@string/tool_place" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/toolMoveButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                style="@style/Widget.AirCoasterNativeAR.ToolButton"
+                android:text="@string/tool_move" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/toolResizeButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                style="@style/Widget.AirCoasterNativeAR.ToolButton"
+                android:text="@string/tool_resize" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:scrollbars="none">
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/primitiveToggleGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/primitiveSphereButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.AirCoasterNativeAR.PrimitiveButton"
+                    android:text="@string/primitive_sphere" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/primitiveBoxButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.AirCoasterNativeAR.PrimitiveButton"
+                    android:text="@string/primitive_box" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/primitiveCylinderButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.AirCoasterNativeAR.PrimitiveButton"
+                    android:text="@string/primitive_cylinder" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/primitiveAnchorButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.AirCoasterNativeAR.PrimitiveButton"
+                    android:text="@string/primitive_anchor" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_hud_panel"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/deleteSelectedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                style="@style/Widget.AirCoasterNativeAR.ActionButton"
+                android:text="@string/action_delete_selected" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/clearAllButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                style="@style/Widget.AirCoasterNativeAR.ActionButton"
+                android:text="@string/action_clear_all" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/resetSessionButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                style="@style/Widget.AirCoasterNativeAR.ActionButton"
+                android:text="@string/action_reset_session" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>
